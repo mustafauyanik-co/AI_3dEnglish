@@ -1,0 +1,6 @@
+{
+  "name": "Abartı Defteri",
+  "description": "8 yaşındaki kahramanımızın günlük maceralarını abartarak anlattığı 2.5D animasyon kısa film stüdyosu ve oynatıcısı (3-12 yaş).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

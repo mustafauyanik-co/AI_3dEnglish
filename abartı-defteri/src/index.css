@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eeece6;
+  --color-ink: #1c2430;
+  --color-navy: #223047;
+  --color-denim: #4a76a8;
+  --color-denim-soft: #e6eef6;
+  --color-mustard: #e5af2e;
+  --color-mustard-soft: #fbf3dd;
+  --color-olive: #65754a;
+  --color-chestnut: #5e3a26;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1%, -0.3%, 0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+  }
+  100% {
+    transform: translate3d(6%, 0, 0);
+  }
+}
+
+@keyframes popBounce {
+  0% {
+    transform: scale(0.96) translate3d(0, 6px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.anim-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite alternate;
+}
+
+.anim-float {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.anim-cloud {
+  animation: cloudDrift 18s ease-in-out infinite alternate;
+}
+
+.anim-pop {
+  animation: popBounce 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ken-burns,
+  .anim-float,
+  .anim-cloud,
+  .anim-pop {
+    animation: none !important;
+  }
+}
